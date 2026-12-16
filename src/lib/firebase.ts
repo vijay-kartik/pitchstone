@@ -1,5 +1,6 @@
 import { getApp, getApps, initializeApp } from 'firebase/app'
 import { getAnalytics, isSupported, type Analytics } from 'firebase/analytics'
+import { getAuth, GoogleAuthProvider } from 'firebase/auth'
 
 // Firebase web config is public by design: it identifies the project, it does not grant access.
 // Access is controlled by Firebase Security Rules and API key restrictions in the console.
@@ -15,6 +16,9 @@ const firebaseConfig = {
 
 // Reuse the existing app across hot reloads and server/client module instances.
 export const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
+
+export const auth = getAuth(app)
+export const googleProvider = new GoogleAuthProvider()
 
 let analyticsPromise: Promise<Analytics | null> | null = null
 
